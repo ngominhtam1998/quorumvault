@@ -1,0 +1,8 @@
+*.tmp
+*.log
+_tmp_video/
+scripts/qa_*.mjs
+scripts/make_video.py
+__pycache__/
+.DS_Store
+Thumbs.db

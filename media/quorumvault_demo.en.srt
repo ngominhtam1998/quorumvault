@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:14,417
+Meet QuorumVault: a deterministic M-of-N treasury protocol built for the Gnome Tavern Hackathon on Gno.land Onyx-1, combining value-scaled timelocks, rolling spending caps, and a guardian circuit breaker.
+
+2
+00:00:14,567 --> 00:00:30,683
+Standard DAO vaults face two flaws: instant total drains or painful delays on routine bills, and fixed-window caps that leak 200% across an epoch boundary in two seconds.
+
+3
+00:00:30,833 --> 00:00:46,983
+QuorumVault solves this with p/policymath: RequiredDelaySec scales timelocks monotonically with 128-bit overflow-safe math, while a weighted two-bucket rolling cap eliminates boundary bursts in O(1) storage.
+
+4
+00:00:47,133 --> 00:01:06,250
+r/quorumvault enforces cur.Previous().Address() anti-phishing auth, IsUserCall() solvency proofs, Checks-Effects-Interactions before SendCoins, and revoke-safe timelock resets.
+
+5
+00:01:06,400 --> 00:01:21,417
+All invariants pass 46/46 local Gno VM tests: 22 property tests in p/policymath and 24 lifecycle & attack tests in r/quorumvault covering phantom deposits, premature timelocks, and exact solvency.
+
+6
+00:01:21,567 --> 00:01:37,050
+The zero-dependency web console connects directly to Onyx-1 via public RPC, showing live block height, solvency, transfer queues, ticking timelocks, and the interactive M-of-N signer matrix.
+
+7
+00:01:37,200 --> 00:01:52,917
+During suspected key compromise, the guardian trips EmergencyPause to halt proposals and payouts instantly; an M-of-N signer quorum can always override to prevent guardian key-loss traps.
+
+8
+00:01:53,067 --> 00:02:07,350
+Stress-test any policy with our bit-exact simulator: triggering the Boundary Double-Drain preset proves 100% spend at t=-1s immediately blocks a follow-up burst at t=+1s.
+
+9
+00:02:07,500 --> 00:02:21,283
+QuorumVault is MIT open source with a live GitHub Pages console, gnokey & Adena builders, and a turnkey 6-TX Onyx-1 deployment script. Try QuorumVault today.
