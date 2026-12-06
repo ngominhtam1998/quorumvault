@@ -1,0 +1,63 @@
+{
+  "chainId": "onyx-1",
+  "policyPkg": "gno.land/p/g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3/policymath",
+  "realmPath": "gno.land/r/g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3/quorumvault",
+  "gnowebUrl": "https://onyx.testnets.gno.land/r/g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3/quorumvault",
+  "receipts": [
+    {
+      "step": "1/9 addpkg policymath",
+      "txHash": "i0u7lE4qS0roIyTysb1niOtZSyc/J7PGUtMwaZiE5RA=",
+      "height": "1659072",
+      "gasUsed": "33830900"
+    },
+    {
+      "step": "2/9 addpkg quorumvault",
+      "txHash": "nJYgmtBZgvD09Ij/C5lkzqajP3kWI+J/3RmWB5SZcYw=",
+      "height": "1659074",
+      "gasUsed": "94349409"
+    },
+    {
+      "step": "3/9 CreateVault (2-of-2, 1 GNOT)",
+      "txHash": "(confirmed height 1659158)",
+      "height": "1659158",
+      "gasUsed": "8586859"
+    },
+    {
+      "step": "4/9 Deposit (+0.5 GNOT)",
+      "txHash": "YwSb3OBXMmTW1XCqf89qPjJUdZvWHV9LHiFez7tTqU4=",
+      "height": "1659168",
+      "gasUsed": "7095395"
+    },
+    {
+      "step": "5/9 ProposeTransfer (0.25 GNOT, 6s delay)",
+      "txHash": "XySm3d3b4EjAODJ71AQKlLZP8Mw/Ej1ooOuW5n2OXdk=",
+      "height": "1659170",
+      "gasUsed": "8449958"
+    },
+    {
+      "step": "6/9 ApproveProposal #1 (streamcask_bob)",
+      "txHash": "m1E6PWCYv3F7oZOfuvT+oRQAl8e2D0H13Hm1D23go+U=",
+      "height": "1659172",
+      "gasUsed": "7956683"
+    },
+    {
+      "step": "7/9 ExecuteProposal #1 (0.25 GNOT settled)",
+      "txHash": "nyj5+GTj+x9AuqZOZhHl6ggu0l5nqVFnBQBLIsjGrrU=",
+      "height": "1659176",
+      "gasUsed": "8992163"
+    },
+    {
+      "step": "8/9 EmergencyPause (guardian drill)",
+      "txHash": "Mi+fQZdFHaC2oGDzJShFFxRWxVniTKlGD5XzW6QRsXw=",
+      "height": "1659178",
+      "gasUsed": "6819285"
+    },
+    {
+      "step": "9/9 UnpauseVault (guardian resume)",
+      "txHash": "xNVSSk7iRb8P9Rl9Hn7IQjYix/b6rCe+wm/GGTfN/B0=",
+      "height": "1659180",
+      "gasUsed": "6795275"
+    }
+  ],
+  "liveQrenderJson": "height: 0\ndata: {\"stats\":{\"totalVaults\":1,\"pausedVaults\":0,\"totalProposals\":1,\"totalExecutedProposals\":1,\"totalVaultFundsUgnot\":1250000,\"totalDepositedUgnot\":1500000,\"totalExecutedUgnot\":250000,\"realmBalanceUgnot\":1250000,\"solvent\":true,\"nowUnix\":1796534872},\"vaults\":[{\"id\":1,\"name\":\"Gnome Tavern DAO Treasury\",\"creator\":\"g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3\",\"signers\":[\"g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3\",\"g1vtl2gnrq43k2et8x3s0jr5nmguckfnl22kxere\"],\"threshold\":2,\"guardian\":\"g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3\",\"epochCapUgnot\":5000000,\"epochDurationSec\":86400,\"minDelaySec\":5,\"maxDelaySec\":25,\"balanceUgnot\":1250000,\"totalDepositedUgnot\":1500000,\"totalExecutedUgnot\":250000,\"epochWindowStart\":1796534783,\"epochCurrentSpentUgnot\":250000,\"epochPrevSpentUgnot\":0,\"epochEffectiveSpentUgnot\":250000,\"epochRemainingUgnot\":4750000,\"epochUtilizationBps\":500,\"paused\":false,\"pauseReason\":\"\",\"pausedAt\":0,\"unpauseVotes\":0,\"createdAt\":1796534783,\"proposalCount\":1,\"executedCount\":1}],\"proposals\":[{\"id\":1,\"vaultId\":1,\"proposer\":\"g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3\",\"to\":\"g1vtl2gnrq43k2et8x3s0jr5nmguckfnl22kxere\",\"amountUgnot\":250000,\"memo\":\"Q4 Security Audit & RPC Settlement\",\"requiredDelaySec\":6,\"createdAt\":1796534830,\"quorumReachedAt\":1796534836,\"earliestExecUnix\":1796534842,\"secondsUntilExec\":0,\"executedAt\":1796534854,\"canceledAt\":0,\"canceledBy\":\"\",\"status\":\"Executed\",\"effectiveStatus\":\"Executed\",\"approvalCount\":2,\"threshold\":2,\"approvers\":[\"g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3\",\"g1vtl2gnrq43k2et8x3s0jr5nmguckfnl22kxere\"]}]}\n"
+}

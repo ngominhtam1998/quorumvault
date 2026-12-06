@@ -45,6 +45,8 @@ function Invoke-GnoBroadcast {
   )
   Write-Host "`n[$Label]" -ForegroundColor Yellow
   $finalArgs = @($GnoArgs)
+  $prevEap = $ErrorActionPreference
+  $ErrorActionPreference = "Continue"
   if ($UsePasswordStdin) {
     $finalArgs = @($finalArgs[0..1]) + @("--insecure-password-stdin") + @($finalArgs[2..($finalArgs.Length - 1)])
     $raw = ($KeyPassword | & $GnokeyBin @finalArgs 2>&1 | Out-String)
@@ -52,6 +54,7 @@ function Invoke-GnoBroadcast {
     $raw = (& $GnokeyBin @finalArgs 2>&1 | Out-String)
   }
   $code = $LASTEXITCODE
+  $ErrorActionPreference = $prevEap
   Write-Host $raw.Trim()
   if ($code -ne 0) {
     throw "Broadcast failed for '$Label' (exit code $code)."

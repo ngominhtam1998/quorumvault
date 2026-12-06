@@ -40,3 +40,23 @@
 
 ### Turnkey Onyx-1 On-Chain Verification Script
 Run `.\scripts\deploy_onyx.ps1` (or `./scripts/deploy_onyx.sh`) to deploy `p/policymath` + `r/quorumvault` and broadcast all 6 lifecycle TXs (`CreateVault`, `Deposit`, `ProposeTransfer`, `ApproveProposal` from co-signer `streamcask_bob`, `ExecuteProposal` after value-scaled timelock, `EmergencyPause` + `UnpauseVault`), outputting structured JSON receipts (`scripts/onyx_receipts.json`).
+
+
+## Verified Live `onyx-1` Deployment & 9 Signed Transactions (`2026-12-06`)
+
+- **Live Pure Package (`gnoweb`):** `https://onyx.testnets.gno.land/p/g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3/policymath`
+- **Live Stateful Realm (`gnoweb`):** `https://onyx.testnets.gno.land/r/g1hgn99wf05pj3d6yuvmq8cpl30ph78ne8hah8m3/quorumvault`
+- **Live Public YouTube Demo (`2:21`, 1080p, -14.0 LUFS):** `https://youtu.be/3PimCythBCk`
+- **Live `vm/qrender` Solvency Proof:** `totalVaults=1`, `totalProposals=1`, `totalExecutedProposals=1`, `totalDepositedUgnot=1500000`, `totalExecutedUgnot=250000`, `totalVaultFundsUgnot=1250000`, `realmBalanceUgnot=1250000`, `solvent=true`.
+
+| Step | Height | Gas Used | TX Hash |
+|---|---:|---:|---|
+| 1/9 addpkg policymath | `#1659072` | `33830900` | `i0u7lE4qS0roIyTysb1niOtZSyc/J7PGUtMwaZiE5RA=` |
+| 2/9 addpkg quorumvault | `#1659074` | `94349409` | `nJYgmtBZgvD09Ij/C5lkzqajP3kWI+J/3RmWB5SZcYw=` |
+| 3/9 CreateVault (2-of-2, 1 GNOT) | `#1659158` | `8586859` | `(confirmed height 1659158)` |
+| 4/9 Deposit (+0.5 GNOT) | `#1659168` | `7095395` | `YwSb3OBXMmTW1XCqf89qPjJUdZvWHV9LHiFez7tTqU4=` |
+| 5/9 ProposeTransfer (0.25 GNOT, 6s delay) | `#1659170` | `8449958` | `XySm3d3b4EjAODJ71AQKlLZP8Mw/Ej1ooOuW5n2OXdk=` |
+| 6/9 ApproveProposal #1 (streamcask_bob) | `#1659172` | `7956683` | `m1E6PWCYv3F7oZOfuvT+oRQAl8e2D0H13Hm1D23go+U=` |
+| 7/9 ExecuteProposal #1 (0.25 GNOT settled) | `#1659176` | `8992163` | `nyj5+GTj+x9AuqZOZhHl6ggu0l5nqVFnBQBLIsjGrrU=` |
+| 8/9 EmergencyPause (guardian drill) | `#1659178` | `6819285` | `Mi+fQZdFHaC2oGDzJShFFxRWxVniTKlGD5XzW6QRsXw=` |
+| 9/9 UnpauseVault (guardian resume) | `#1659180` | `6795275` | `xNVSSk7iRb8P9Rl9Hn7IQjYix/b6rCe+wm/GGTfN/B0=` |
